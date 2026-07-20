@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibrahim — Web Developer, Built in Both Directions</title>
+<meta name="description" content="Ibrahim builds fast, responsive websites — fluent in both LTR and Arabic RTL. Storefronts, restaurants, and business sites that work everywhere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10151C;
+    --ink-2:#171E27;
+    --ink-3:#1E2732;
+    --paper:#ECE7DC;
+    --muted:#8B93A0;
+    --teal:#3FA9A0;
+    --brass:#C9A24B;
+    --line:rgba(236,231,220,0.12);
+    --radius:14px;
+    --ease:cubic-bezier(.22,.9,.34,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    transition:background .5s var(--ease);
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .ar{font-family:'Tajawal',sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  ::selection{background:var(--teal);color:var(--ink);}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;}
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(16,21,28,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+    max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:1.1rem;
+    letter-spacing:0.02em;
+    display:flex;align-items:baseline;gap:6px;
+  }
+  .logo span{color:var(--brass);}
+  .nav-links{
+    display:flex;gap:34px;font-size:0.92rem;color:var(--muted);
+  }
+  .nav-links a{transition:color .25s var(--ease);}
+  .nav-links a:hover{color:var(--paper);}
+  .dir-toggle{
+    display:flex;align-items:center;gap:10px;
+    font-size:0.82rem;color:var(--muted);
+    cursor:pointer;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    padding:7px 14px;border-radius:99px;
+    transition:border-color .25s var(--ease);
+  }
+  .dir-toggle:hover{border-color:var(--teal);}
+  .dir-toggle .knob{
+    width:34px;height:18px;border-radius:99px;
+    background:var(--ink-3);position:relative;flex-shrink:0;
+    transition:background .3s var(--ease);
+  }
+  .dir-toggle .knob::after{
+    content:'';position:absolute;top:2px;left:2px;
+    width:14px;height:14px;border-radius:50%;
+    background:var(--teal);
+    transition:transform .35s var(--ease);
+  }
+  body.rtl-mode .dir-toggle .knob::after{
+    transform:translateX(16px);
+    background:var(--brass);
+  }
+  .nav-toggle-btn{display:none;background:none;border:0;color:var(--paper);font-size:1.4rem;cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:110px 0 90px;
+    position:relative;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;top:-80px;right:-120px;
+    width:420px;height:420px;
+    background:radial-gradient(circle,rgba(63,169,160,0.16),transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:0.82rem;color:var(--teal);
+    border:1px solid rgba(63,169,160,0.35);
+    padding:6px 14px;border-radius:99px;
+    margin-bottom:28px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+  .flip-line{
+    font-size:clamp(2.3rem, 6vw, 4.4rem);
+    line-height:1.08;
+    font-weight:600;
+    max-width:820px;
+  }
+  .flip-line .flip-word{
+    display:inline-block;
+    position:relative;
+    color:var(--brass);
+  }
+  .hero p.sub{
+    margin-top:26px;
+    max-width:540px;
+    color:var(--muted);
+    font-size:1.08rem;
+  }
+  .hero-ctas{
+    margin-top:40px;
+    display:flex;gap:16px;flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;border-radius:10px;
+    font-size:0.95rem;font-weight:500;
+    transition:transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
+    cursor:pointer;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--teal);color:var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px);background:#4fbcb2;}
+  .btn-ghost{border-color:var(--line);color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--brass);transform:translateY(-2px);}
+
+  .hero-strip{
+    margin-top:70px;
+    display:flex;gap:0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-strip div{
+    flex:1;padding:22px 0;text-align:center;
+    border-right:1px solid var(--line);
+  }
+  .hero-strip div:last-child{border-right:0;}
+  .hero-strip .num{font-family:'Space Grotesk';font-size:1.7rem;color:var(--paper);font-weight:600;}
+  .hero-strip .label{font-size:0.78rem;color:var(--muted);margin-top:4px;}
+
+  /* ---------- SECTION HEADS ---------- */
+  section{padding:100px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:56px;gap:24px;flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);}
+  .section-head p{color:var(--muted);max-width:380px;font-size:0.95rem;}
+  .kicker{color:var(--teal);font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:12px;display:block;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  .service-card{
+    background:var(--ink-2);padding:32px 26px;
+    transition:background .3s var(--ease);
+  }
+  .service-card:hover{background:var(--ink-3);}
+  .service-card .icon{
+    width:42px;height:42px;border-radius:10px;
+    background:rgba(63,169,160,0.14);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--teal);margin-bottom:20px;
+  }
+  .service-card h3{font-size:1.05rem;margin-bottom:10px;}
+  .service-card p{font-size:0.88rem;color:var(--muted);}
+
+  /* ---------- WORK ---------- */
+  .work-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  .work-card{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;
+    transition:transform .3s var(--ease), border-color .3s var(--ease);
+  }
+  .work-card:hover{transform:translateY(-5px);border-color:var(--teal);}
+  .work-thumb{
+    height:150px;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .work-thumb span{
+    font-family:'Tajawal';font-weight:900;font-size:1.5rem;color:rgba(255,255,255,0.92);
+    z-index:2;
+  }
+  .work-thumb::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(160deg, rgba(0,0,0,0.05), rgba(0,0,0,0.45));
+  }
+  .t-pharmacy{background:linear-gradient(135deg,#1c3f6e,#3f7fc9);}
+  .t-market{background:linear-gradient(135deg,#1e4d2b,#3fa15a);}
+  .t-restaurant{background:linear-gradient(135deg,#1a1a1a,#c9600f);}
+  .t-phones{background:linear-gradient(135deg,#141414,#d97a1f);}
+  .t-fastfood{background:linear-gradient(135deg,#1a0d0d,#7a1f1f);}
+  .work-body{padding:22px;}
+  .work-body .tag{font-size:0.72rem;color:var(--brass);text-transform:uppercase;letter-spacing:0.08em;}
+  .work-body h3{font-size:1.05rem;margin:8px 0 8px;}
+  .work-body p{font-size:0.86rem;color:var(--muted);}
+  .work-cta{grid-column:span 3;text-align:center;margin-top:10px;}
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center;
+  }
+  .about-visual{
+    aspect-ratio:1/1;border-radius:var(--radius);
+    background:var(--ink-2);border:1px solid var(--line);
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .about-visual .ring{
+    position:absolute;border:1px solid var(--line);border-radius:50%;
+  }
+  .about-visual .r1{width:70%;height:70%;}
+  .about-visual .r2{width:45%;height:45%;border-color:rgba(63,169,160,0.4);}
+  .about-visual .core{
+    font-family:'Space Grotesk';font-weight:700;font-size:2.6rem;color:var(--brass);
+    z-index:2;
+  }
+  .about-copy p{color:var(--muted);margin-bottom:18px;font-size:1rem;}
+  .about-copy strong{color:var(--paper);font-weight:600;}
+  .about-list{list-style:none;margin-top:24px;display:grid;gap:12px;}
+  .about-list li{display:flex;gap:12px;align-items:flex-start;font-size:0.92rem;color:var(--paper);}
+  .about-list li::before{content:'—';color:var(--teal);flex-shrink:0;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:50px;
+  }
+  .contact-info h2{font-size:1.9rem;margin-bottom:16px;}
+  .contact-info p{color:var(--muted);margin-bottom:28px;}
+  .contact-info a.email{color:var(--teal);font-size:1.1rem;font-weight:500;}
+  .contact-detail{margin-top:28px;display:grid;gap:10px;font-size:0.88rem;color:var(--muted);}
+  form{display:grid;gap:16px;}
+  .field{display:grid;gap:7px;}
+  .field label{font-size:0.82rem;color:var(--muted);}
+  .field input,.field textarea{
+    background:var(--ink);border:1px solid var(--line);border-radius:9px;
+    padding:12px 14px;color:var(--paper);font-family:'Inter';font-size:0.92rem;
+    transition:border-color .25s var(--ease);
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--teal);outline:none;}
+  .field textarea{resize:vertical;min-height:100px;}
+  form .btn{justify-self:start;margin-top:6px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0;
+    display:flex;justify-content:space-between;align-items:center;
+    color:var(--muted);font-size:0.85rem;flex-wrap:wrap;gap:14px;
+  }
+
+  /* ---------- RTL MODE ---------- */
+  body.rtl-mode{direction:rtl;}
+  body.rtl-mode .about-list li::before{content:'—';}
+  body.rtl-mode .hero-strip div{border-right:0;border-left:1px solid var(--line);}
+  body.rtl-mode .hero-strip div:last-child{border-left:0;}
+  body.rtl-mode .flip-line{font-family:'Tajawal',sans-serif;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:920px){
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .work-grid{grid-template-columns:repeat(2,1fr);}
+    .work-cta{grid-column:span 2;}
+    .about{grid-template-columns:1fr;}
+    .contact-box{grid-template-columns:1fr;padding:36px;}
+  }
+  @media (max-width:680px){
+    .nav-links{
+      position:fixed;top:64px;left:0;right:0;
+      background:var(--ink-2);flex-direction:column;gap:0;
+      border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;
+      transition:max-height .35s var(--ease);
+    }
+    .nav-links.open{max-height:320px;}
+    .nav-links a{padding:16px 28px;border-bottom:1px solid var(--line);width:100%;}
+    .nav-toggle-btn{display:block;}
+    .dir-toggle span.dt-label{display:none;}
+    .services-grid{grid-template-columns:1fr;}
+    .work-grid{grid-template-columns:1fr;}
+    .work-cta{grid-column:span 1;}
+    .hero-strip{flex-direction:column;}
+    .hero-strip div{border-right:0;border-bottom:1px solid var(--line);}
+    .hero-strip div:last-child{border-bottom:0;}
+    section{padding:64px 0;}
+    .hero{padding:80px 0 60px;}
+  }
+</style>
+<script data-goatcounter="https://YOUR-CODE.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">IBRAHIM<span>.dev</span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="dir-toggle" id="dirToggle" role="button" tabindex="0" aria-label="Toggle RTL preview">
+        <span class="dt-label">LTR</span>
+        <div class="knob"></div>
+        <span class="dt-label ar">RTL</span>
+      </div>
+      <button class="nav-toggle-btn" id="navToggleBtn" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Available for freelance projects</div>
+    <h1 class="flip-line" id="flipLine">I build the web in <span class="flip-word" id="flipWord">both directions</span>.</h1>
+    <p class="sub">Web developer specializing in fast, responsive sites — equally fluent in standard left-to-right builds and native Arabic RTL experiences. One developer, every direction your audience reads in.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn btn-primary">View my work</a>
+      <a href="#contact" class="btn btn-ghost">Start a project</a>
+    </div>
+    <div class="hero-strip">
+      <div><div class="num">5+</div><div class="label">Sites shipped</div></div>
+      <div><div class="num">100%</div><div class="label">Mobile responsive</div></div>
+      <div><div class="num">2</div><div class="label">Writing directions</div></div>
+      <div><div class="num">1</div><div class="label">Developer, start to finish</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Services</span><h2>What I build</h2></div>
+      <p>Every project ships as clean, dependency-light code — ready to hand off, host, or edit yourself.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">◱</div>
+        <h3>Business &amp; portfolio sites</h3>
+        <p>Clean, professional sites that introduce a brand and convert visitors into inquiries.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">↔</div>
+        <h3>Arabic RTL development</h3>
+        <p>Interfaces built right-to-left from the ground up — not a mirrored afterthought.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">▤</div>
+        <h3>Online storefronts</h3>
+        <p>Product grids, carts, and checkout flows for shops, restaurants, and pharmacies.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">▣</div>
+        <h3>Responsive builds</h3>
+        <p>Every layout tested down to small screens — one codebase, every device.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Selected Work</span><h2>Recent projects</h2></div>
+      <p>A mix of storefronts and service sites, several built with full Arabic RTL interfaces.</p>
+    </div>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="work-thumb t-pharmacy"><span class="ar">صيدلية</span></div>
+        <div class="work-body">
+          <span class="tag">Pharmacy · RTL</span>
+          <h3>Ibrahim Bourguiba Pharmacy</h3>
+          <p>Single-file site with live open/closed status, working hours, and a full services section.</p>
+        </div>
+      </div>
+      <a href="https://ibrahimbourqiba14-tech.github.io/Ibrahimbourqiba-super-market-/" target="_blank" rel="noopener" class="work-card" style="display:block;">
+        <div class="work-thumb t-market"><span class="ar">سوبر ماركت</span></div>
+        <div class="work-body">
+          <span class="tag">Supermarket · RTL</span>
+          <h3>Ibrahim Bourguiba Supermarket</h3>
+          <p>30-product catalog with a dynamic cart, quantity controls, and live discount pricing.</p>
+        </div>
+      </a>
+      <div class="work-card">
+        <div class="work-thumb t-restaurant"><span class="ar">مطعم</span></div>
+        <div class="work-body">
+          <span class="tag">Restaurant · RTL</span>
+          <h3>Ibrahim Bourguiba Restaurant</h3>
+          <p>Full menu experience with cart, order flow, and a branded loading animation.</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb t-fastfood"><span class="ar">فاست فود</span></div>
+        <div class="work-body">
+          <span class="tag">Fast food · RTL</span>
+          <h3>Ibrahim Bourguiba Fast Food</h3>
+          <p>30-item menu with size selection, login, and a complaints section — fully responsive.</p>
+        </div>
+      </div>
+      <a href="#contact" class="work-card" style="display:block;">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#1a1f2b,#3fa9a0);"><span>Yours, next</span></div>
+        <div class="work-body">
+          <span class="tag">Open slot</span>
+          <h3>Your project here</h3>
+          <p>Tell me what you're building — I'll put together a plan and a quote.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about">
+      <div class="about-visual">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="core">IB</div>
+      </div>
+      <div class="about-copy">
+        <span class="kicker">About</span>
+        <h2 style="font-size:2.1rem;margin-bottom:20px;">A developer who builds for every reader.</h2>
+        <p>I'm <strong>Ibrahim</strong>, a web developer who works comfortably in both English and Arabic — which means every site I ship can serve a right-to-left audience natively, not as a translated copy of the original.</p>
+        <p>I write clean, self-contained code that's easy to host, hand off, or keep editing yourself — every project is built to run on any device, from a small phone screen up.</p>
+        <ul class="about-list">
+          <li>Responsive layouts tested across phones, tablets, and desktop</li>
+          <li>Native RTL builds, not mirrored translations</li>
+          <li>Single-file or organized multi-file delivery — your choice</li>
+          <li>Product catalogs, carts, and order flows built from scratch</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div class="contact-info">
+        <h2>Let's build something.</h2>
+        <p>Have a business, shop, or idea that needs a site? Send a few details and I'll get back to you with a plan.</p>
+        <a href="mailto:hello@ibrahim.dev" class="email">hello@ibrahim.dev</a>
+        <div class="contact-detail">
+          <div>Response time: within 24 hours</div>
+          <div>Available for freelance &amp; contract work</div>
+        </div>
+      </div>
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="field">
+          <label for="message">What are you building?</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:14px;">
+    <span>© 2026 Ibrahim. All rights reserved.</span>
+    <span>Built LTR + RTL, from the same codebase.</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggleBtn = document.getElementById('navToggleBtn');
+  const navLinks = document.getElementById('navLinks');
+  navToggleBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Direction toggle — signature interaction
+  const dirToggle = document.getElementById('dirToggle');
+  const flipWord = document.getElementById('flipWord');
+  let isRTL = false;
+
+  function setDirection(rtl){
+    isRTL = rtl;
+    document.body.classList.toggle('rtl-mode', rtl);
+    document.documentElement.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+    flipWord.textContent = rtl ? 'كل الاتجاهات' : 'both directions';
+  }
+
+  dirToggle.addEventListener('click', () => setDirection(!isRTL));
+  dirToggle.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setDirection(!isRTL); }
+  });
+
+  // Gentle entrance animation for hero
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero > .wrap > *').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(14px)';
+      el.style.transition = `opacity .6s var(--ease) ${i * 0.08}s, transform .6s var(--ease) ${i * 0.08}s`;
+      requestAnimationFrame(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
